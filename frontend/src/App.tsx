@@ -6,6 +6,8 @@ import { ChangeEvent, useState } from 'react';
 import { CompanySearch } from './company';
 import { searchCompanies } from './apis';
 import ListPortfolio from './Components/Portfolio/ListPortfolio/ListPortfolio';
+import Navbar from './Components/Navbar/Navbar';
+import Hero from './Components/Hero/Hero';
 
 
 function App() {
@@ -49,6 +51,7 @@ function App() {
     }
   return (
     <div className="App">
+      <Navbar></Navbar>
       <Search onSearchSubmit={onSearchSubmit} handleSearchChange={handleSearchChange} search={search} />
       <ListPortfolio portfolioValues={portolioValues} onPortfolioDelete={onPortfolioDelete} />
       {serverError && <h1>{serverError}</h1>}
