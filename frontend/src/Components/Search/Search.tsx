@@ -1,29 +1,20 @@
 import React, { ChangeEvent, useState, MouseEvent } from 'react'
 
-type Props = {}
+interface Props {
+  onSearchSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
+  search: string | undefined;
+  handleSearchChange: (e: ChangeEvent<HTMLInputElement, HTMLInputElement>) => void;
+}
 
-const Search : React.FC<Props> = (props: Props) => {
-    const [search, setSearch] = useState<string>("");
-
-    const handleChange = (e: ChangeEvent<HTMLInputElement, HTMLInputElement>) => {
-        setSearch(e.target.value);
-        console.log(e);
-    }
-
-    const onClick = (e: MouseEvent<HTMLButtonElement, globalThis.MouseEvent>) => {
-        console.log(e);
-    }
+const Search : React.FC<Props> = ({onSearchSubmit, search, handleSearchChange}: Props) => {
   return (
 
-    <div>
-        <input
-            type="text"
-            placeholder="Search..."
-            value={search}
-            onChange={(e) => handleChange(e)}
-        />
-        <button onClick={(e) => onClick(e)}>Search</button>
-    </div>
+   <>
+   <form onSubmit={onSearchSubmit}>
+    <input value={search} onChange={handleSearchChange} />
+
+   </form>
+   </>
   )
 }
 

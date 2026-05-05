@@ -1,15 +1,22 @@
 import React, { JSX } from 'react'
 import Card from '../Card/Card'
+import { CompanySearch } from '../../company';
+import {v4 as uuidv4} from 'uuid';
 
-interface Props {}
+interface Props {
+    searchResults: CompanySearch[];
+    onPortfolioCreate: (e: React.FormEvent<HTMLFormElement>) => void;
+}
 
-const CardList : React.FC<Props> = (props: Props) : JSX.Element => {
+const CardList : React.FC<Props> = ({ searchResults, onPortfolioCreate }: Props) : JSX.Element => {
   return (
-    <div>
-        <Card companyName='Apple' ticker='AAPL' price={110} />
-        <Card companyName='Microsoft' ticker='MSFT' price={200} />
-        <Card companyName='Google' ticker='GOOGL' price={180} />
-    </div>
+    <> {searchResults.length > 0 ? (
+        searchResults.map((result) => (
+            <Card id= {result.symbol} key={uuidv4()} searchResult = {result} onPortfolioCreate={onPortfolioCreate} />
+        ))
+    ) : (
+        <h1>No results found</h1>
+    )} </>
   )
 }
 
