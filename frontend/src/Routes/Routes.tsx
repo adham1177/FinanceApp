@@ -5,6 +5,9 @@ import CompanyProfile from "../Components/CompanyProfile/CopmanyProfile";
 import IncomeStatement from "../Components/IncomeStatement/IncomeStatement";
 import SearchPage from "../Pages/SearchPage/SearchPage";
 import HomePage from "../Pages/HomePage/HomePage";
+import DesignPage from "../Pages/DesignPage/DesignPage";
+import BalanceSheet from "../Components/BalanceSheet/BalanceSheet";
+import CashFlowStatement from "../Components/CashFlowStatement/CashFlowStatement";
 
 export const router = createBrowserRouter([
     {
@@ -20,6 +23,10 @@ export const router = createBrowserRouter([
                 element: <SearchPage />
             },
             {
+                path: "design-guide",
+                element: <DesignPage />
+            },  
+            {
                 path: "company/:ticker",
                 element: <CompanyPage />,
                 children: [
@@ -30,7 +37,16 @@ export const router = createBrowserRouter([
                     {
                         path: "income-statement",
                         element: <IncomeStatement />
+                    },
+                    {
+                        path: "balance-sheet",
+                        element: <BalanceSheet />
+                    },
+                    {
+                        path: "cashflow-statement",
+                        element: <CashFlowStatement />
                     }
+
                 ]
             }
         ]
