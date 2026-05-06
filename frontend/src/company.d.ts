@@ -313,3 +313,13 @@ export interface CompanyKeyMetrics {
   assetTurnoverTTM: number;
   priceToBookRatioTTM: number;
 }
+
+export interface CompanyTenK{
+  sybmol: string;
+  fillingDate: string;
+  acceptedDate:string;
+  cik:string;
+  type:string;
+  link:string;
+  finalLink:string;
+}

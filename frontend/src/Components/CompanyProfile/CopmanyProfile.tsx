@@ -1,87 +1,108 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { CompanyKeyMetrics } from '../../company';
 import { useOutletContext } from 'react-router-dom';
 import { getKeyMetrics } from '../../apis';
 import RatioList from '../RatioList/RatioList';
 import Spinner from '../Spinner/Spinner';
+import {
+  formatLargeNonMonetaryNumber,
+  formatRatio,
+} from "../../Helpers/NumberFormatting";
 
-type Props = {}
+type Props = {};
 
 const tableConfig = [
   {
-    label: "Enterprise Value",
-    render: (company: CompanyKeyMetrics) => company.enterpriseValueTTM,
-    subTitle: "Total value of a company including debt and equity",
+    label: "Market Cap",
+    render: (company: CompanyKeyMetrics) =>
+      formatLargeNonMonetaryNumber(company.marketCapTTM),
+    subTitle: "Total value of all a company's shares of stock",
   },
   {
     label: "Current Ratio",
-    render: (company: CompanyKeyMetrics) => company.currentRatioTTM,
-    subTitle: "Measures the companies ability to pay short term debt obligations",
+    render: (company: CompanyKeyMetrics) =>
+      formatRatio(company.currentRatioTTM),
+    subTitle:
+      "Measures the companies ability to pay short term debt obligations",
   },
   {
-    label: "Net Profit Margin",
-    render: (company: CompanyKeyMetrics) => company.netProfitMarginTTM,
-    subTitle: "Percentage of revenue that remains as profit after all expenses",
+    label: "Return On Equity",
+    render: (company: CompanyKeyMetrics) => formatRatio(company.roeTTM),
+    subTitle:
+      "Return on equity is the measure of a company's net income divided by its shareholder's equity",
   },
   {
-    label: "Asset Turnover",
-    render: (company: CompanyKeyMetrics) => company.assetTurnoverTTM,
-    subTitle: "Measures how effectively a company uses its assets to generate revenue",
+    label: "Return On Assets",
+    render: (company: CompanyKeyMetrics) =>
+      formatRatio(company.returnOnTangibleAssetsTTM),
+    subTitle:
+      "Return on assets is the measure of how effective a company is using its assets",
   },
   {
     label: "Free Cashflow Per Share",
-    render: (company: CompanyKeyMetrics) => company.freeCashFlowPerShareTTM,
-    subTitle: "Free cash flow available per individual share",
+    render: (company: CompanyKeyMetrics) =>
+      formatRatio(company.freeCashFlowPerShareTTM),
+    subTitle:
+      "Return on assets is the measure of how effective a company is using its assets",
   },
   {
-    label: "Book Value Per Share",
-    render: (company: CompanyKeyMetrics) => company.bookValuePerShareTTM,
-    subTitle: "Book value per share indicates a firm's net asset value (total assets - total liabilities) on per share basis",
+    label: "Book Value Per Share TTM",
+    render: (company: CompanyKeyMetrics) =>
+      formatRatio(company.bookValuePerShareTTM),
+    subTitle:
+      "Book value per share indicates a firm's net asset value (total assets - total liabilities) on per share basis",
   },
   {
-    label: "Dividend Yield",
-    render: (company: CompanyKeyMetrics) => company.dividendYieldTTM,
+    label: "Divdend Yield TTM",
+    render: (company: CompanyKeyMetrics) =>
+      formatRatio(company.dividendYieldTTM),
     subTitle: "Shows how much a company pays each year relative to stock price",
   },
   {
-    label: "Capex Per Share",
-    render: (company: CompanyKeyMetrics) => company.capexPerShareTTM,
-    subTitle: "Capex is used by a company to aquire, upgrade, and maintain physical assets",
+    label: "Capex Per Share TTM",
+    render: (company: CompanyKeyMetrics) =>
+      formatRatio(company.capexPerShareTTM),
+    subTitle:
+      "Capex is used by a company to aquire, upgrade, and maintain physical assets",
   },
   {
-    label: "Price To Book Ratio",
-    render: (company: CompanyKeyMetrics) => company.priceToBookRatioTTM,
-    subTitle: "Compares a company's market value to its book value",
+    label: "Graham Number",
+    render: (company: CompanyKeyMetrics) =>
+      formatRatio(company.grahamNumberTTM),
+    subTitle:
+      "This is the upperbouind of the price range that a defensive investor should pay for a stock",
   },
   {
     label: "PE Ratio",
-    render: (company: CompanyKeyMetrics) => company.priceToEarningsRatioTTM,
-    subTitle: "Ratio of company's share price to its earnings per share",
+    render: (company: CompanyKeyMetrics) => formatRatio(company.peRatioTTM),
+    subTitle:
+      "This is the upperbouind of the price range that a defensive investor should pay for a stock",
   },
 ];
 
-const CopmanyProfile = (props: Props) => {
-    const ticker = useOutletContext<string>();
-    const [companyData, setCompanyData] = React.useState<CompanyKeyMetrics>();
-    useEffect(() => {
-        const getCompanyKeyMetrics = async () => {
-            const value = await getKeyMetrics(ticker);
-            if (typeof value !== 'string') {
-                setCompanyData(value.data[0]);
-            }
-        };
-        getCompanyKeyMetrics();
-    }, []);
-
+const CompanyProfile = (props: Props) => {
+  const ticker = useOutletContext<string>();
+  const [companyData, setCompanyData] = useState<CompanyKeyMetrics>();
+  useEffect(() => {
+    const getCompanyKeyRatios = async () => {
+      const value = await getKeyMetrics(ticker);
+      if (typeof value !== 'string' && value?.data?.length) {
+        setCompanyData(value.data[0]);
+      }
+    };
+    getCompanyKeyRatios();
+  }, []);
   return (
     <>
-    {companyData ? (
-        <RatioList data={companyData} config={tableConfig}></RatioList>
-    ) : (
-        <Spinner></Spinner>
-    )}
+      {companyData ? (
+        <>
+          <RatioList config={tableConfig} data={companyData} />
+        </>
+      ) : (
+        <Spinner />
+      )}
     </>
-  )
-}
+  );
+};
 
-export default CopmanyProfile
+export default CompanyProfile;

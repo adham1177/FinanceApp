@@ -4,8 +4,9 @@ import { useOutletContext } from 'react-router-dom';
 import { getCashFlowStatement } from '../../apis';
 import Table from '../Table/Table';
 import Spinner from '../Spinner/Spinner';
+import { formatLargeMonetaryNumber } from "../../Helpers/NumberFormatting";
 
-type Props = {}
+type Props = {};
 
 const config = [
   {
@@ -14,59 +15,62 @@ const config = [
   },
   {
     label: "Operating Cashflow",
-    render: (company: CompanyCashFlow) => company.operatingCashFlow,
+    render: (company: CompanyCashFlow) =>
+      formatLargeMonetaryNumber(company.operatingCashFlow),
   },
   {
     label: "Investing Cashflow",
     render: (company: CompanyCashFlow) =>
-      company.netCashUsedForInvestingActivites,
+      formatLargeMonetaryNumber(company.netCashUsedForInvestingActivites),
   },
   {
     label: "Financing Cashflow",
     render: (company: CompanyCashFlow) =>
-      company.netCashUsedProvidedByFinancingActivities,
+      formatLargeMonetaryNumber(
+        company.netCashUsedProvidedByFinancingActivities
+      ),
   },
   {
     label: "Cash At End of Period",
-    render: (company: CompanyCashFlow) => company.cashAtEndOfPeriod,
+    render: (company: CompanyCashFlow) =>
+      formatLargeMonetaryNumber(company.cashAtEndOfPeriod),
   },
   {
     label: "CapEX",
-    render: (company: CompanyCashFlow) => company.capitalExpenditure,
+    render: (company: CompanyCashFlow) =>
+      formatLargeMonetaryNumber(company.capitalExpenditure),
   },
   {
     label: "Issuance Of Stock",
-    render: (company: CompanyCashFlow) => company.commonStockIssued,
+    render: (company: CompanyCashFlow) =>
+      formatLargeMonetaryNumber(company.commonStockIssued),
   },
   {
     label: "Free Cash Flow",
-    render: (company: CompanyCashFlow) => company.freeCashFlow,
+    render: (company: CompanyCashFlow) =>
+      formatLargeMonetaryNumber(company.freeCashFlow),
   },
 ];
 
-const CashFlowStatement = (props: Props) => {
-    const ticker = useOutletContext<string>();
-    const [cashFlowData, setCashFlowData] = useState<CompanyCashFlow[]>();
-    useEffect(()=>{
-        const fetchCashFlow = async()=>{
+const CashflowStatement = (props: Props) => {
+  const ticker = useOutletContext<string>();
+  const [cashFlowData, setCashFlowData] = useState<CompanyCashFlow[]>();
+  useEffect(() => {
+    const getRatios = async () => {
+      const result = await getCashFlowStatement(ticker);
+      setCashFlowData((result as { data: CompanyCashFlow[] }).data);
+    };
+    getRatios();
+  }, []);
+  return cashFlowData ? (
+    <Table config={config} data={cashFlowData}></Table>
+  ) : (
+    <Spinner />
+  );
+};
 
-        
-        const result = await getCashFlowStatement(ticker);
-        if (typeof result !== 'string') {
-            setCashFlowData(result.data);
-        }
-        }
-        fetchCashFlow();
-    }, [])
-  return (
-    <>
-    {cashFlowData ? (
-        <Table config={config} data={cashFlowData}></Table>
-    ):(
-        <Spinner></Spinner>
-    )}
-    </>
-  )
+export default CashflowStatement;
+
+function getCashFlow(ticker: string) {
+  throw new Error('Function not implemented.');
 }
-
-export default CashFlowStatement
