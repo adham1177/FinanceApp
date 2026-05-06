@@ -3,6 +3,7 @@ import { CompanyCashFlow } from '../../company';
 import { useOutletContext } from 'react-router-dom';
 import { getCashFlowStatement } from '../../apis';
 import Table from '../Table/Table';
+import Spinner from '../Spinner/Spinner';
 
 type Props = {}
 
@@ -62,7 +63,7 @@ const CashFlowStatement = (props: Props) => {
     {cashFlowData ? (
         <Table config={config} data={cashFlowData}></Table>
     ):(
-        <h1>No results!</h1>
+        <Spinner></Spinner>
     )}
     </>
   )

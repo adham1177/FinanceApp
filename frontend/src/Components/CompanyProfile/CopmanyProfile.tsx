@@ -3,6 +3,7 @@ import { CompanyKeyMetrics } from '../../company';
 import { useOutletContext } from 'react-router-dom';
 import { getKeyMetrics } from '../../apis';
 import RatioList from '../RatioList/RatioList';
+import Spinner from '../Spinner/Spinner';
 
 type Props = {}
 
@@ -77,7 +78,7 @@ const CopmanyProfile = (props: Props) => {
     {companyData ? (
         <RatioList data={companyData} config={tableConfig}></RatioList>
     ) : (
-        <div>Loading...</div>
+        <Spinner></Spinner>
     )}
     </>
   )

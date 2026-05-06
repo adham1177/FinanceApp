@@ -3,6 +3,7 @@ import { CompanyIncomeStatement } from '../../company';
 import { useOutletContext } from 'react-router-dom';
 import { getIncomeStatement } from '../../apis';
 import Table from '../Table/Table';
+import Spinner from '../Spinner/Spinner';
 
 type Props = {}
 
@@ -82,7 +83,7 @@ const IncomeStatement = (props: Props) => {
       <Table config={configs} data={incomeStatement}></Table>
       </>
     ) : (
-      <>Loading...</>
+      <Spinner></Spinner>
     )}
     </>
   )

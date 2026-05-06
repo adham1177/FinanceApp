@@ -3,6 +3,7 @@ import { CompanyBalanceSheet, CompanyCashFlow } from '../../company';
 import { useOutletContext } from 'react-router-dom';
 import { getBalanceSheet } from '../../apis';
 import RatioList from '../RatioList/RatioList';
+import Spinner from '../Spinner/Spinner';
 
 type Props = {}
 
@@ -59,7 +60,7 @@ const BalanceSheet = (props: Props) => {
     <>
     {balanceSheet ? <RatioList config={config} data={balanceSheet}></RatioList> 
     :
-     <h1>Company not found</h1>}
+     <Spinner></Spinner>}
     </>
   )
 }
