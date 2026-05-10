@@ -19,7 +19,12 @@ namespace api.Service
         public TokenService(IConfiguration config)
         {
            _config = config;
-           _key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config["JWT:SigningKey"]));
+           var signingKey = Environment.GetEnvironmentVariable("JWT_SIGNING_KEY");
+           if (string.IsNullOrWhiteSpace(signingKey))
+               signingKey = _config["JWT:SigningKey"];
+           if (string.IsNullOrWhiteSpace(signingKey))
+               throw new InvalidOperationException("JWT signing key is not configured. Set JWT_SIGNING_KEY environment variable.");
+           _key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(signingKey));
         }
         public string CreateToken(AppUser user)
         {

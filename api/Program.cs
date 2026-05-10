@@ -78,7 +78,8 @@ builder.Services.AddAuthentication(options =>
         ValidateAudience = true,
         ValidAudience = builder.Configuration["JWT:Audience"],
         ValidateIssuerSigningKey = true,
-        IssuerSigningKey = new SymmetricSecurityKey(System.Text.Encoding.UTF8.GetBytes(builder.Configuration["JWT:SigningKey"])),
+        IssuerSigningKey = new SymmetricSecurityKey(System.Text.Encoding.UTF8.GetBytes(
+            GetSigningKey(builder.Configuration))),
     };
 });
 
@@ -162,3 +163,14 @@ app.MapHealthChecks("/health/ready", new Microsoft.AspNetCore.Diagnostics.Health
 });
 
 app.Run();
+
+static string GetSigningKey(IConfiguration config)
+{
+    var envKey = Environment.GetEnvironmentVariable("JWT_SIGNING_KEY");
+    if (!string.IsNullOrWhiteSpace(envKey)) return envKey;
+
+    var configKey = config["JWT:SigningKey"];
+    if (!string.IsNullOrWhiteSpace(configKey)) return configKey;
+
+    throw new InvalidOperationException("JWT signing key is not configured. Set JWT_SIGNING_KEY environment variable.");
+}
