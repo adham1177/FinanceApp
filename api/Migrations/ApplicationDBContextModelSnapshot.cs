@@ -271,6 +271,461 @@ namespace api.Migrations
                     b.ToTable("Comments");
                 });
 
+            modelBuilder.Entity("api.Models.EgxStockMetadata", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("IsShariahCompliant")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime>("LastUpdated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("NameAr")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("NameEn")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Sector")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ShariahCertBody")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("StockType")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Symbol")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("EgxStockMetadata");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            IsShariahCompliant = false,
+                            LastUpdated = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameAr = "البنك التجاري الدولي",
+                            NameEn = "Commercial International Bank",
+                            Sector = "Banks",
+                            StockType = "Stock",
+                            Symbol = "COMI"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            IsShariahCompliant = false,
+                            LastUpdated = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameAr = "كريدي أجريكول مصر",
+                            NameEn = "Credit Agricole Egypt",
+                            Sector = "Banks",
+                            StockType = "Stock",
+                            Symbol = "CIEB"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            IsShariahCompliant = true,
+                            LastUpdated = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameAr = "مصرف أبوظبي الإسلامي مصر",
+                            NameEn = "Abu Dhabi Islamic Bank Egypt",
+                            Sector = "Banks",
+                            ShariahCertBody = "EGX Shariah Index",
+                            StockType = "Stock",
+                            Symbol = "ADIB"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            IsShariahCompliant = true,
+                            LastUpdated = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameAr = "بنك فيصل الإسلامي المصري",
+                            NameEn = "Faisal Islamic Bank of Egypt",
+                            Sector = "Banks",
+                            ShariahCertBody = "EGX Shariah Index",
+                            StockType = "Stock",
+                            Symbol = "FAISAL"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            IsShariahCompliant = false,
+                            LastUpdated = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameAr = "البنك المصري الخليجي",
+                            NameEn = "Egyptian Gulf Bank",
+                            Sector = "Banks",
+                            StockType = "Stock",
+                            Symbol = "EGBE"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            IsShariahCompliant = true,
+                            LastUpdated = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameAr = "مجموعة طلعت مصطفى القابضة",
+                            NameEn = "Talaat Moustafa Group",
+                            Sector = "Real Estate",
+                            ShariahCertBody = "EGX Shariah Index",
+                            StockType = "Stock",
+                            Symbol = "TMGH"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            IsShariahCompliant = true,
+                            LastUpdated = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameAr = "بالم هيلز للتعمير",
+                            NameEn = "Palm Hills Development",
+                            Sector = "Real Estate",
+                            ShariahCertBody = "EGX Shariah Index",
+                            StockType = "Stock",
+                            Symbol = "PHDC"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            IsShariahCompliant = true,
+                            LastUpdated = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameAr = "أوراسكوم للتنمية مصر",
+                            NameEn = "Orascom Development Egypt",
+                            Sector = "Real Estate",
+                            ShariahCertBody = "EGX Shariah Index",
+                            StockType = "Stock",
+                            Symbol = "OCDI"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            IsShariahCompliant = true,
+                            LastUpdated = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameAr = "إعمار مصر للتنمية",
+                            NameEn = "Emaar Misr for Development",
+                            Sector = "Real Estate",
+                            ShariahCertBody = "EGX Shariah Index",
+                            StockType = "Stock",
+                            Symbol = "EMFD"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            IsShariahCompliant = true,
+                            LastUpdated = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameAr = "مدينة نصر للإسكان والتعمير",
+                            NameEn = "Madinet Nasr Housing & Development",
+                            Sector = "Real Estate",
+                            ShariahCertBody = "EGX Shariah Index",
+                            StockType = "Stock",
+                            Symbol = "MNHD"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            IsShariahCompliant = true,
+                            LastUpdated = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameAr = "أوراسكوم كونستراكشون",
+                            NameEn = "Orascom Construction",
+                            Sector = "Construction",
+                            ShariahCertBody = "EGX Shariah Index",
+                            StockType = "Stock",
+                            Symbol = "OCIC"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            IsShariahCompliant = true,
+                            LastUpdated = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameAr = "السويدي إليكتريك",
+                            NameEn = "Elsewedy Electric",
+                            Sector = "Industrial",
+                            ShariahCertBody = "EGX Shariah Index",
+                            StockType = "Stock",
+                            Symbol = "SWDY"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            IsShariahCompliant = false,
+                            LastUpdated = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameAr = "إي إف جي هيرميس القابضة",
+                            NameEn = "EFG Hermes Holding",
+                            Sector = "Financial Services",
+                            StockType = "Stock",
+                            Symbol = "HRHO"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            IsShariahCompliant = true,
+                            LastUpdated = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameAr = "المصرية للاتصالات",
+                            NameEn = "Telecom Egypt",
+                            Sector = "Telecom",
+                            ShariahCertBody = "EGX Shariah Index",
+                            StockType = "Stock",
+                            Symbol = "ETEL"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            IsShariahCompliant = false,
+                            LastUpdated = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameAr = "أورنج مصر",
+                            NameEn = "Orange Egypt",
+                            Sector = "Telecom",
+                            StockType = "Stock",
+                            Symbol = "ORWE"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            IsShariahCompliant = true,
+                            LastUpdated = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameAr = "الشرقية - إيسترن كومباني",
+                            NameEn = "Eastern Company",
+                            Sector = "Food & Beverages",
+                            ShariahCertBody = "EGX Shariah Index",
+                            StockType = "Stock",
+                            Symbol = "EAST"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            IsShariahCompliant = true,
+                            LastUpdated = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameAr = "جهينة للصناعات الغذائية",
+                            NameEn = "Juhayna Food Industries",
+                            Sector = "Food & Beverages",
+                            ShariahCertBody = "EGX Shariah Index",
+                            StockType = "Stock",
+                            Symbol = "JUFO"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            IsShariahCompliant = true,
+                            LastUpdated = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameAr = "دومتي للصناعات الغذائية",
+                            NameEn = "Domty (Arabian Food Industries)",
+                            Sector = "Food & Beverages",
+                            ShariahCertBody = "EGX Shariah Index",
+                            StockType = "Stock",
+                            Symbol = "DOMT"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            IsShariahCompliant = false,
+                            LastUpdated = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameAr = "كوكاكولا هيلينك مصر",
+                            NameEn = "Coca-Cola Bottling Egypt",
+                            Sector = "Food & Beverages",
+                            StockType = "Stock",
+                            Symbol = "CCAP"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            IsShariahCompliant = true,
+                            LastUpdated = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameAr = "موبكو للأسمدة",
+                            NameEn = "Misr Fertilizers Production (MOPCO)",
+                            Sector = "Chemicals",
+                            ShariahCertBody = "EGX Shariah Index",
+                            StockType = "Stock",
+                            Symbol = "MFPC"
+                        },
+                        new
+                        {
+                            Id = 21,
+                            IsShariahCompliant = true,
+                            LastUpdated = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameAr = "أبو قير للأسمدة",
+                            NameEn = "Abu Qir Fertilizers",
+                            Sector = "Chemicals",
+                            ShariahCertBody = "EGX Shariah Index",
+                            StockType = "Stock",
+                            Symbol = "ABUK"
+                        },
+                        new
+                        {
+                            Id = 22,
+                            IsShariahCompliant = true,
+                            LastUpdated = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameAr = "سيدي كرير للبتروكيماويات",
+                            NameEn = "Sidi Kerir Petrochemicals",
+                            Sector = "Chemicals",
+                            ShariahCertBody = "EGX Shariah Index",
+                            StockType = "Stock",
+                            Symbol = "SKPC"
+                        },
+                        new
+                        {
+                            Id = 23,
+                            IsShariahCompliant = true,
+                            LastUpdated = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameAr = "إنتجريتد دايجنوستكس هولدينجز",
+                            NameEn = "Integrated Diagnostics Holdings (IDH)",
+                            Sector = "Healthcare",
+                            ShariahCertBody = "EGX Shariah Index",
+                            StockType = "Stock",
+                            Symbol = "IBAG"
+                        },
+                        new
+                        {
+                            Id = 24,
+                            IsShariahCompliant = true,
+                            LastUpdated = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameAr = "إيبيكو للأدوية",
+                            NameEn = "Egyptian International Pharmaceuticals (EIPICO)",
+                            Sector = "Healthcare",
+                            ShariahCertBody = "EGX Shariah Index",
+                            StockType = "Stock",
+                            Symbol = "PHAR"
+                        },
+                        new
+                        {
+                            Id = 25,
+                            IsShariahCompliant = true,
+                            LastUpdated = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameAr = "إيديتا للصناعات الغذائية",
+                            NameEn = "Edita Food Industries",
+                            Sector = "Food & Beverages",
+                            ShariahCertBody = "EGX Shariah Index",
+                            StockType = "Stock",
+                            Symbol = "EFID"
+                        },
+                        new
+                        {
+                            Id = 26,
+                            IsShariahCompliant = true,
+                            LastUpdated = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameAr = "أموك للزيوت المعدنية",
+                            NameEn = "Alexandria Mineral Oils Company",
+                            Sector = "Energy",
+                            ShariahCertBody = "EGX Shariah Index",
+                            StockType = "Stock",
+                            Symbol = "AMOC"
+                        },
+                        new
+                        {
+                            Id = 27,
+                            IsShariahCompliant = true,
+                            LastUpdated = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameAr = "الإسكندرية للحاويات والبضائع",
+                            NameEn = "Alexandria Containers & Goods",
+                            Sector = "Transportation",
+                            ShariahCertBody = "EGX Shariah Index",
+                            StockType = "Stock",
+                            Symbol = "ALCN"
+                        },
+                        new
+                        {
+                            Id = 28,
+                            IsShariahCompliant = true,
+                            LastUpdated = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameAr = "فوري لتكنولوجيا البنوك والمدفوعات",
+                            NameEn = "Fawry for Banking Technology",
+                            Sector = "Technology",
+                            ShariahCertBody = "EGX Shariah Index",
+                            StockType = "Stock",
+                            Symbol = "FWRY"
+                        },
+                        new
+                        {
+                            Id = 29,
+                            IsShariahCompliant = true,
+                            LastUpdated = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameAr = "إي فاينانس للاستثمارات المالية والرقمية",
+                            NameEn = "Efinance Investment Group",
+                            Sector = "Technology",
+                            ShariahCertBody = "EGX Shariah Index",
+                            StockType = "Stock",
+                            Symbol = "EXPA"
+                        },
+                        new
+                        {
+                            Id = 30,
+                            IsShariahCompliant = true,
+                            LastUpdated = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameAr = "سيرا للتعليم",
+                            NameEn = "Cairo Investment & Real Estate Development",
+                            Sector = "Education",
+                            ShariahCertBody = "EGX Shariah Index",
+                            StockType = "Stock",
+                            Symbol = "CIRA"
+                        },
+                        new
+                        {
+                            Id = 31,
+                            IsShariahCompliant = true,
+                            LastUpdated = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameAr = "مودرن الشروق للطباعة والتغليف",
+                            NameEn = "Modern Shorouk for Printing & Packaging",
+                            Sector = "Industrial",
+                            ShariahCertBody = "EGX Shariah Index",
+                            StockType = "Stock",
+                            Symbol = "MTIE"
+                        },
+                        new
+                        {
+                            Id = 32,
+                            IsShariahCompliant = true,
+                            LastUpdated = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameAr = "مصر الجديدة للإسكان والتعمير",
+                            NameEn = "Heliopolis Housing",
+                            Sector = "Real Estate",
+                            ShariahCertBody = "EGX Shariah Index",
+                            StockType = "Stock",
+                            Symbol = "HELI"
+                        },
+                        new
+                        {
+                            Id = 33,
+                            IsShariahCompliant = false,
+                            LastUpdated = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameAr = "إي كيه القابضة",
+                            NameEn = "EK Holding",
+                            Sector = "Financial Services",
+                            StockType = "Stock",
+                            Symbol = "EKHO"
+                        },
+                        new
+                        {
+                            Id = 34,
+                            IsShariahCompliant = false,
+                            LastUpdated = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameAr = "بي انفستمنتس القابضة",
+                            NameEn = "B Investments Holding",
+                            Sector = "Financial Services",
+                            StockType = "Stock",
+                            Symbol = "CLHO"
+                        },
+                        new
+                        {
+                            Id = 35,
+                            IsShariahCompliant = false,
+                            LastUpdated = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameAr = "جي بي أوتو",
+                            NameEn = "GB Auto",
+                            Sector = "Automotive",
+                            StockType = "Stock",
+                            Symbol = "GBCO"
+                        });
+                });
+
             modelBuilder.Entity("api.Models.Portfolio", b =>
                 {
                     b.Property<string>("AppUserId")
