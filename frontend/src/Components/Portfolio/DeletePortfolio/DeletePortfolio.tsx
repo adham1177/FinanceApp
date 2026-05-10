@@ -7,14 +7,15 @@ interface Props {
 
 const DeletePortfolio = ({ onPortfolioDelete, portfolioValue }: Props) => {
   return (
-    <div>
-      <form onSubmit={onPortfolioDelete}>
-        <input hidden={true} value={portfolioValue} />
-        <button className="block w-full py-3 text-white duration-200 border-2 rounded-lg bg-red-500 hover:text-red-500 hover:bg-white border-red-500">
-          X
-        </button>
-      </form>
-    </div>
+    <form onSubmit={onPortfolioDelete}>
+      <input hidden readOnly value={portfolioValue} />
+      <button
+        type="submit"
+        className="block w-full py-2 text-sm font-medium text-red-600 border border-red-300 rounded-lg hover:bg-red-50 transition-colors"
+      >
+        Remove
+      </button>
+    </form>
   );
 };
 
