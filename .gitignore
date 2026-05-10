@@ -13,17 +13,22 @@ frontend/npm-debug.log*
 frontend/yarn-debug.log*
 frontend/yarn-error.log*
 
-# ── .NET (backend/) ─────────────────────────────────────────
-backend/bin/
-backend/obj/
-backend/.vs/
-backend/*.user
-backend/*.suo
-backend/*.userprefs
-backend/appsettings.Development.json
+# ── .NET (api/) ─────────────────────────────────────────────
+api/bin/
+api/obj/
+api/.vs/
+api/*.user
+api/*.suo
+api/*.userprefs
+api/appsettings.Development.json
 
 # ── Editor / OS ─────────────────────────────────────────────
 .vscode/
 .idea/
 *.DS_Store
 Thumbs.db
+
+# ── Claude Code ─────────────────────────────────────────────
+.claude/
+
+.fake
