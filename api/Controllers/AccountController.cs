@@ -73,9 +73,9 @@ namespace api.Controllers
                 }
 
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                return StatusCode(500, ex);
+                return StatusCode(500, "An unexpected error occurred.");
             }
         }
 
@@ -88,14 +88,12 @@ namespace api.Controllers
             var user = await _userManager.Users.FirstOrDefaultAsync(x => x.UserName == loginDto.Username);
 
             if (user == null)
-                return Unauthorized("Invalid username!");
+                return Unauthorized("Invalid username or password.");
 
              var result = await _signingManager.CheckPasswordSignInAsync(user, loginDto.Password, false);
 
              if (!result.Succeeded)
-                {
-                    return Unauthorized("Username not found and/or password incorrect");
-                }
+                return Unauthorized("Invalid username or password.");
 
             
             return Ok(
