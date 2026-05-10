@@ -1,13 +1,9 @@
 import { createBrowserRouter } from "react-router";
 import App from "../App";
 import CompanyPage from "../Pages/CompanyPage/CompanyPage";
-import CompanyProfile from "../Components/CompanyProfile/CopmanyProfile";
-import IncomeStatement from "../Components/IncomeStatement/IncomeStatement";
-import SearchPage from "../Pages/SearchPage/SearchPage";
+import ExplorePage from "../Pages/ExplorePage/ExplorePage";
 import HomePage from "../Pages/HomePage/HomePage";
 import DesignPage from "../Pages/DesignPage/DesignPage";
-import BalanceSheet from "../Components/BalanceSheet/BalanceSheet";
-import CashFlowStatement from "../Components/CashFlowStatement/CashFlowStatement";
 import LoginPage from "../Pages/LoginPage/LoginPage";
 import RegisterPage from "../Pages/RegisterPage/RegisterPage";
 import ProtectedRoutes from "./ProtectedRoutes";
@@ -30,35 +26,16 @@ export const router = createBrowserRouter([
                 element: <RegisterPage />
             },
             {
-                path: "search",
-                element: <ProtectedRoutes><SearchPage /></ProtectedRoutes>
+                path: "explore",
+                element: <ExplorePage />
             },
             {
                 path: "design-guide",
                 element: <DesignPage />
-            },  
+            },
             {
                 path: "company/:ticker",
-                element: <ProtectedRoutes><CompanyPage /></ProtectedRoutes>,
-                children: [
-                    {
-                        path: "company-profile",
-                        element: <CompanyProfile />
-                    },
-                    {
-                        path: "income-statement",
-                        element: <IncomeStatement />
-                    },
-                    {
-                        path: "balance-sheet",
-                        element: <BalanceSheet />
-                    },
-                    {
-                        path: "cashflow-statement",
-                        element: <CashFlowStatement />
-                    }
-
-                ]
+                element: <ProtectedRoutes><CompanyPage /></ProtectedRoutes>
             }
         ]
     }

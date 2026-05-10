@@ -55,7 +55,7 @@ export const UserProvider = ({children} : Props) => {
                 setUser(userObj);
                 axios.defaults.headers.common["Authorization"] = "Bearer " + res?.data.token;
                 toast.success("Login Success!");
-                navigate("/search");
+                navigate("/explore");
             }
         }).catch(e => toast.warning("Server error occured"))
     };
@@ -75,7 +75,7 @@ export const UserProvider = ({children} : Props) => {
                 setUser(userObj);
                 axios.defaults.headers.common["Authorization"] = "Bearer " + res?.data.token;
                 toast.success("Login Success!");
-                navigate("/search");
+                navigate("/explore");
             }
         }).catch(e => toast.warning("Server error occured"))
     };
