@@ -1,21 +1,19 @@
 import React from 'react'
 
-import {testIncomeStatementData} from '../Table/testData'
-const data = testIncomeStatementData;
 type Props = {
     config: any;
     data: any;
 }
 
 const Table = ({config, data}: Props) => {
-    const renderedRows = data.map((company : any)=> {
-        return (<tr key={company.cik}>
-           {config.map((val:any)=>{
-            return <td className="p-3">
+    const renderedRows = data.map((company : any, index: number)=> {
+        return (<tr key={company.date || index}>
+           {config.map((val:any, i: number)=>{
+            return <td className="p-3" key={i}>
                 {val.render(company)}
             </td>
            })}
-           
+
         </tr>
         )
     })
