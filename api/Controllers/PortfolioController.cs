@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using api.Extensions;
 using api.Interfaces;
+using api.Mappers;
 using api.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -17,16 +18,15 @@ namespace api.Controllers
     {
         private readonly UserManager<AppUser> _userManager;
         private readonly IStockRepository _stockRepository;
-
         private readonly IPortfolioRepository _portfolioRepository;
+        private readonly IMarketDataProvider _marketProvider;
 
-        private readonly IFMPService _fmpService;
-        public PortfolioController(UserManager<AppUser> userManager, IStockRepository stockRepository, IPortfolioRepository portfolioRepository, IFMPService fMPService)
+        public PortfolioController(UserManager<AppUser> userManager, IStockRepository stockRepository, IPortfolioRepository portfolioRepository, IMarketDataProvider marketProvider)
         {
             _userManager = userManager;
             _stockRepository = stockRepository;
             _portfolioRepository = portfolioRepository;
-            _fmpService = fMPService;
+            _marketProvider = marketProvider;
         }
 
         [HttpGet]
@@ -54,15 +54,14 @@ namespace api.Controllers
 
             if (stock == null)
             {
-                stock = await _fmpService.FindStockBySymbolAsync(symbol);
-                if (stock == null)
+                var profile = await _marketProvider.GetProfileAsync(symbol);
+                if (profile == null)
                 {
                     return BadRequest("Stock does not exist");
                 }
-                else
-                {
-                    await _stockRepository.CreateAsync(stock);
-                }
+
+                stock = profile.ToStockFromMarketData();
+                await _stockRepository.CreateAsync(stock);
             }
 
             if (stock == null)

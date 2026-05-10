@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using api.Data.Seed;
 using api.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
@@ -22,6 +23,7 @@ namespace api.Data
         public DbSet<Comment> Comments { get; set; }
 
         public DbSet<Portfolio> Portfolios {get; set;}
+        public DbSet<EgxStockMetadata> EgxStockMetadata { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -48,6 +50,8 @@ namespace api.Data
             };
 
             modelBuilder.Entity<IdentityRole>().HasData(roles);
+
+            modelBuilder.Entity<EgxStockMetadata>().HasData(EgxSeedData.GetAll());
         }
     }
 }

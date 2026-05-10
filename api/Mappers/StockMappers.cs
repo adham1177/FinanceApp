@@ -37,14 +37,5 @@ namespace api.Mappers
             };
         }
 
-        public static Stock ToStockFromFMP(this FMPStock fmpStock)
-        {
-            return new Stock
-            {
-                Symbol = fmpStock.symbol,
-                CompanyName = fmpStock.name,
-                Industry = fmpStock.industryTitle,
-            };
-        }
     }
 }

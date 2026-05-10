@@ -22,15 +22,14 @@ namespace api.Controllers
         private readonly IStockRepository _stockRepository;
 
         private readonly UserManager<AppUser> _userManager;
+        private readonly IMarketDataProvider _marketProvider;
 
-        private readonly IFMPService _fmpService;
-
-        public CommentController(ICommentRepository commentRepository, IStockRepository stockRepository, UserManager<AppUser> userManager, IFMPService fMPService)
+        public CommentController(ICommentRepository commentRepository, IStockRepository stockRepository, UserManager<AppUser> userManager, IMarketDataProvider marketProvider)
         {
             _commentRepository = commentRepository;
             _stockRepository = stockRepository;
             _userManager = userManager;
-            _fmpService = fMPService;
+            _marketProvider = marketProvider;
         }
 
         [HttpGet]
@@ -72,15 +71,14 @@ namespace api.Controllers
 
             if (stock == null)
             {
-                stock = await _fmpService.FindStockBySymbolAsync(symbol);
-                if (stock == null)
+                var profile = await _marketProvider.GetProfileAsync(symbol);
+                if (profile == null)
                 {
                     return BadRequest("Stock does not exist");
                 }
-                else
-                {
-                    await _stockRepository.CreateAsync(stock);
-                }
+
+                stock = profile.ToStockFromMarketData();
+                await _stockRepository.CreateAsync(stock);
             }
 
             var username = User.GetUserName();
