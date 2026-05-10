@@ -1,8 +1,9 @@
 import axios from "axios"
 import { CommentGet, CommentPost } from "../Models/Comment"
 import { handleError } from "../Helpers/ErrorHandler"
+import { API_URL } from "../config"
 
-const api = "https://localhost:5015/api/comment/"
+const api = `${API_URL}/comment/`
 
 export const commentPostAPI = async (title: string, content: string, symbol: string) => {
     try

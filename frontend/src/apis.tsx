@@ -1,166 +1,87 @@
 import axios from 'axios';
-import { CompanyBalanceSheet, CompanyCashFlow, CompanyIncomeStatement, CompanyKeyMetrics, CompanyProfile, CompanySearch, CompanyTenK } from './company';
-import { mockSearchResults, mockProfiles, mockKeyMetrics, mockIncomeStatements, mockBalanceSheets, mockCashFlows, mockTenK } from './mockData';
+import { CompanyProfile, CompanySearch, EgxStockListItem, HistoricalPrice, PaginatedResponse } from './company';
+import { API_URL } from './config';
 
-// ┌─────────────────────────────────────────────────────────┐
-// │  Toggle this to switch between mock and real API data   │
-// │  Set to false when you want to test with real API       │
-// └─────────────────────────────────────────────────────────┘
-const USE_MOCK = true;
-
-interface SearchResponse{
-    data: CompanySearch[];
-}
+const API_BASE = `${API_URL}/egx`;
 
 export const searchCompanies = async (query: string) => {
-    if (USE_MOCK) {
-        const filtered = mockSearchResults.filter(
-            (c) => c.symbol.toLowerCase().includes(query.toLowerCase()) ||
-                   c.name.toLowerCase().includes(query.toLowerCase())
-        );
-        return { data: filtered };
-    }
     try {
-        const data = await axios.get<SearchResponse>(`https://financialmodelingprep.com/stable/search-symbol?query=${query}&apikey=${process.env.REACT_APP_API_KEY}`);
+        const data = await axios.get<CompanySearch[]>(`${API_BASE}/search?q=${query}`);
         return data;
     } catch (error) {
-        if (axios.AxiosError.isError(error)) {
-            console.error('Axios error:', error.message);
+        if (axios.isAxiosError(error)) {
             return error.message;
         }
-        else {
-            console.error('Unexpected error:', error);
-            return 'An unexpected error occurred';
-        }
+        return 'An unexpected error occurred';
     }
 }
 
-
-export const getCompanyProfile = async (query: string) => {
-    if (USE_MOCK) {
-        const profile = mockProfiles[query.toUpperCase()] || mockProfiles["TSLA"];
-        return { data: profile };
-    }
+export const getStockList = async (
+    page: number = 1,
+    pageSize: number = 12,
+    shariahOnly?: boolean,
+    sector?: string,
+    stockType?: string
+) => {
     try {
-        const data = await axios.get<CompanyProfile[]>(`https://financialmodelingprep.com/stable/profile?symbol=${query}&apikey=${process.env.REACT_APP_API_KEY}`);
+        let url = `${API_BASE}/stocks?pageNumber=${page}&pageSize=${pageSize}`;
+        if (shariahOnly) url += `&shariahOnly=true`;
+        if (sector) url += `&sector=${encodeURIComponent(sector)}`;
+        if (stockType) url += `&stockType=${encodeURIComponent(stockType)}`;
+        const data = await axios.get<PaginatedResponse<EgxStockListItem>>(url);
         return data;
     } catch (error) {
-        if (axios.AxiosError.isError(error)) {
-            console.error('Axios error:', error.message);
+        if (axios.isAxiosError(error)) {
             return error.message;
         }
-        else {
-            console.error('Unexpected error:', error);
-            return 'An unexpected error occurred';
-        }
+        return 'An unexpected error occurred';
     }
-
-
 }
 
-export const getKeyMetrics = async (query: string) => {
-    if (USE_MOCK) {
-        return { data: mockKeyMetrics };
-    }
+export const getSectors = async () => {
     try {
-        const data = await axios.get<CompanyKeyMetrics[]>(`https://financialmodelingprep.com/stable/ratios-ttm?symbol=${query}&apikey=${process.env.REACT_APP_API_KEY}`);
+        const data = await axios.get<string[]>(`${API_BASE}/sectors`);
         return data;
     } catch (error) {
-        if (axios.AxiosError.isError(error)) {
-            console.error('Axios error:', error.message);
+        if (axios.isAxiosError(error)) {
             return error.message;
         }
-        else {
-            console.error('Unexpected error:', error);
-            return 'An unexpected error occurred';
-        }
+        return 'An unexpected error occurred';
     }
-
-
 }
 
-
-export const getIncomeStatement = async (query: string) => {
-    if (USE_MOCK) {
-        return { data: mockIncomeStatements };
-    }
+export const getCompanyProfile = async (symbol: string) => {
     try {
-        const data = await axios.get<CompanyIncomeStatement[]>(`https://financialmodelingprep.com/stable/income-statement?symbol=${query}&apikey=${process.env.REACT_APP_API_KEY}`);
+        const data = await axios.get<CompanyProfile>(`${API_BASE}/stocks/${symbol}/profile`);
         return data;
     } catch (error) {
-        if (axios.AxiosError.isError(error)) {
-            console.error('Axios error:', error.message);
+        if (axios.isAxiosError(error)) {
             return error.message;
         }
-        else {
-            console.error('Unexpected error:', error);
-            return 'An unexpected error occurred';
-        }
+        return 'An unexpected error occurred';
     }
-
-
 }
 
-export const getBalanceSheet = async (query: string) => {
-    if (USE_MOCK) {
-        return { data: mockBalanceSheets };
-    }
+export const getHistoricalPrices = async (symbol: string, range: string = "1mo", interval: string = "1d") => {
     try {
-        const data = await axios.get<CompanyBalanceSheet[]>(`https://financialmodelingprep.com/stable/balance-sheet-statement?symbol=${query}&apikey=${process.env.REACT_APP_API_KEY}`);
+        const data = await axios.get<HistoricalPrice[]>(`${API_BASE}/stocks/${symbol}/historical?range=${range}&interval=${interval}`);
         return data;
     } catch (error) {
-        if (axios.AxiosError.isError(error)) {
-            console.error('Axios error:', error.message);
+        if (axios.isAxiosError(error)) {
             return error.message;
         }
-        else {
-            console.error('Unexpected error:', error);
-            return 'An unexpected error occurred';
-        }
+        return 'An unexpected error occurred';
     }
-
-
 }
 
-export const getCashFlowStatement = async (query: string) => {
-    if (USE_MOCK) {
-        return { data: mockCashFlows };
-    }
+export const getBatchQuotes = async (symbols: string[]) => {
     try {
-        const data = await axios.get<CompanyCashFlow[]>(`https://financialmodelingprep.com/stable/cash-flow-statement?symbol=${query}&apikey=${process.env.REACT_APP_API_KEY}`);
+        const data = await axios.post<CompanyProfile[]>(`${API_BASE}/stocks/batch-quotes`, symbols);
         return data;
     } catch (error) {
-        if (axios.AxiosError.isError(error)) {
-            console.error('Axios error:', error.message);
+        if (axios.isAxiosError(error)) {
             return error.message;
         }
-        else {
-            console.error('Unexpected error:', error);
-            return 'An unexpected error occurred';
-        }
+        return 'An unexpected error occurred';
     }
-
-
-}
-
-
-export const getTenK = async (query: string) => {
-    if (USE_MOCK) {
-        return { data: mockTenK };
-    }
-    try {
-        const data = await axios.get<CompanyTenK[]>(`https://financialmodelingprep.com/stable/sec-filings-search/symbol?symbol=${query}&to=2026-05-05&apikey=${process.env.REACT_APP_API_KEY}`);
-        return data;
-    } catch (error) {
-        if (axios.AxiosError.isError(error)) {
-            console.error('Axios error:', error.message);
-            return error.message;
-        }
-        else {
-            console.error('Unexpected error:', error);
-            return 'An unexpected error occurred';
-        }
-    }
-
-
 }

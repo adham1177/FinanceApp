@@ -1,8 +1,9 @@
 import axios from "axios";
 import { handleError } from "../Helpers/ErrorHandler";
 import { UserProfileToken } from "../Models/User";
+import { API_URL } from "../config";
 
-const api = "https://localhost:5015/api/";
+const api = `${API_URL}/`;
 
 export const loginAPI = async (username: string, password: string) =>{
     try
