@@ -8,6 +8,9 @@ import HomePage from "../Pages/HomePage/HomePage";
 import DesignPage from "../Pages/DesignPage/DesignPage";
 import BalanceSheet from "../Components/BalanceSheet/BalanceSheet";
 import CashFlowStatement from "../Components/CashFlowStatement/CashFlowStatement";
+import LoginPage from "../Pages/LoginPage/LoginPage";
+import RegisterPage from "../Pages/RegisterPage/RegisterPage";
+import ProtectedRoutes from "./ProtectedRoutes";
 
 export const router = createBrowserRouter([
     {
@@ -19,8 +22,16 @@ export const router = createBrowserRouter([
                 element: <HomePage />
             },
             {
+                path: "login",
+                element: <LoginPage />
+            },
+            {
+                path: "register",
+                element: <RegisterPage />
+            },
+            {
                 path: "search",
-                element: <SearchPage />
+                element: <ProtectedRoutes><SearchPage /></ProtectedRoutes>
             },
             {
                 path: "design-guide",
@@ -28,7 +39,7 @@ export const router = createBrowserRouter([
             },  
             {
                 path: "company/:ticker",
-                element: <CompanyPage />,
+                element: <ProtectedRoutes><CompanyPage /></ProtectedRoutes>,
                 children: [
                     {
                         path: "company-profile",
