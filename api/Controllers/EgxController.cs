@@ -3,11 +3,13 @@ using api.Helpers;
 using api.Interfaces;
 using api.Mappers;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace api.Controllers
 {
     [Route("api/egx")]
     [ApiController]
+    [EnableRateLimiting("fixed")]
     public class EgxController : ControllerBase
     {
         private readonly IMarketDataProvider _market;

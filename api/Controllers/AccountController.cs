@@ -8,12 +8,14 @@ using api.Interfaces;
 using api.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 
 namespace api.Controllers
 {
     [Route("api/account")]
     [ApiController]
+    [EnableRateLimiting("auth")]
     public class AccountController : ControllerBase
     {
         private readonly UserManager<AppUser> _userManager;
