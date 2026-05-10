@@ -3,6 +3,7 @@ using System.Text.Json;
 using api.DTOs.Market;
 using api.Interfaces;
 using api.Models;
+using Microsoft.Extensions.Caching.Memory;
 
 namespace api.Service
 {
@@ -12,6 +13,7 @@ namespace api.Service
 
         private readonly IEgxMetadataRepository _metadata;
         private readonly ILogger<YahooFinanceService> _logger;
+        private readonly IMemoryCache _cache;
 
         private static readonly HttpClientHandler _handler = new()
         {
@@ -31,12 +33,24 @@ namespace api.Service
             _httpClient.DefaultRequestHeaders.Add("User-Agent", UserAgent);
         }
 
+        private static readonly MemoryCacheEntryOptions ProfileCacheOptions = new()
+        {
+            AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(3)
+        };
+
+        private static readonly MemoryCacheEntryOptions HistoricalCacheOptions = new()
+        {
+            AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(5)
+        };
+
         public YahooFinanceService(
             IEgxMetadataRepository metadataRepository,
-            ILogger<YahooFinanceService> logger)
+            ILogger<YahooFinanceService> logger,
+            IMemoryCache cache)
         {
             _metadata = metadataRepository;
             _logger = logger;
+            _cache = cache;
         }
 
         private async Task<string> GetCrumbAsync(CancellationToken ct = default)
@@ -135,6 +149,10 @@ namespace api.Service
 
         public async Task<StockProfileDto?> GetProfileAsync(string symbol, CancellationToken ct = default)
         {
+            var cacheKey = $"profile:{ToCleanSymbol(symbol)}";
+            if (_cache.TryGetValue(cacheKey, out StockProfileDto? cached))
+                return cached;
+
             var meta = await _metadata.GetBySymbolAsync(ToCleanSymbol(symbol));
 
             try
@@ -142,11 +160,15 @@ namespace api.Service
                 var quote = await GetQuoteAsync(symbol, ct);
 
                 if (quote == null)
-                    return meta != null ? CreateProfileFromMetadataOnly(meta) : null;
+                {
+                    var fallback = meta != null ? CreateProfileFromMetadataOnly(meta) : null;
+                    if (fallback != null) _cache.Set(cacheKey, fallback, ProfileCacheOptions);
+                    return fallback;
+                }
 
                 var q = quote.Value;
 
-                return new StockProfileDto
+                var profile = new StockProfileDto
                 {
                     Symbol = ToCleanSymbol(symbol),
                     NameEn = meta?.NameEn ?? GetStringOrNull(q, "longName") ?? GetStringOrNull(q, "shortName") ?? "",
@@ -182,6 +204,9 @@ namespace api.Service
                     Currency = GetStringOrNull(q, "currency") ?? "EGP",
                     Exchange = "EGX"
                 };
+
+                _cache.Set(cacheKey, profile, ProfileCacheOptions);
+                return profile;
             }
             catch (Exception ex)
             {
@@ -194,6 +219,11 @@ namespace api.Service
         {
             var profiles = new List<StockProfileDto>();
             if (symbols == null || symbols.Count == 0) return profiles;
+
+            var sortedKey = string.Join(",", symbols.OrderBy(s => s));
+            var cacheKey = $"batch:{sortedKey}";
+            if (_cache.TryGetValue(cacheKey, out List<StockProfileDto>? cachedBatch))
+                return cachedBatch!;
 
             try
             {
@@ -259,6 +289,9 @@ namespace api.Service
                 _logger.LogError(ex, "Error fetching batch profiles for {Symbols}", string.Join(",", symbols));
             }
 
+            if (profiles.Count > 0)
+                _cache.Set(cacheKey, profiles, ProfileCacheOptions);
+
             return profiles;
         }
 
@@ -298,6 +331,10 @@ namespace api.Service
 
             if (!validRanges.Contains(range)) range = "1mo";
             if (!validIntervals.Contains(interval)) interval = "1d";
+
+            var cacheKey = $"historical:{ToCleanSymbol(symbol)}:{range}:{interval}";
+            if (_cache.TryGetValue(cacheKey, out List<HistoricalPriceDto>? cachedHistory))
+                return cachedHistory!;
 
             try
             {
@@ -342,6 +379,9 @@ namespace api.Service
                         Volume = volumes[i].ValueKind != JsonValueKind.Null ? volumes[i].GetInt64() : 0
                     });
                 }
+
+                if (prices.Count > 0)
+                    _cache.Set(cacheKey, prices, HistoricalCacheOptions);
 
                 return prices;
             }
