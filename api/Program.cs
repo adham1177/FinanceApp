@@ -140,11 +140,14 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+var allowedOrigins = builder.Configuration.GetSection("AllowedOrigins").Get<string[]>()
+    ?? ["http://localhost:3000", "http://localhost:5173"];
+
 app.UseCors(x => x
 .AllowAnyMethod()
 .AllowAnyHeader()
 .AllowCredentials()
-.SetIsOriginAllowed(origin => true)
+.WithOrigins(allowedOrigins)
 );
 app.UseRateLimiter();
 app.UseAuthentication();
