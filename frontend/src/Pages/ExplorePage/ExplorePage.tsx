@@ -41,6 +41,7 @@ const ExplorePage = () => {
 
     useEffect(() => {
         if (isLoggedIn()) getPortfolio();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     useEffect(() => {

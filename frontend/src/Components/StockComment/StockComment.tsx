@@ -22,6 +22,7 @@ const StockComment = ({stockSymbol}: Props) => {
 
     useEffect(()=>{
         getComments();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
     const handleComment = (e: CommentFormInputs) => {
         commentPostAPI(e.title, e.content, stockSymbol)

@@ -1,38 +1,36 @@
 import axios from "axios";
-import { error } from "console";
 import {toast} from "react-toastify";
 
-export const handleError = (error: any) => {
-    if (axios.isAxiosError(error))
+export const handleError = (err: any) => {
+    if (axios.isAxiosError(err))
     {
-        var err = error.response;
+        var response = err.response;
 
-        if (Array.isArray(err?.data.errors)){
-            for (let val of err.data.console.errors)
+        if (Array.isArray(response?.data.errors)){
+            for (let val of response.data.errors)
             {
-                //react-toastify
                 toast.warning(val.description);
             }
         }
-        else if (typeof err?.data.errors === "object")
+        else if (typeof response?.data.errors === "object")
         {
-            for (let e in err?.data.errors)
+            for (let e in response?.data.errors)
             {
-                toast.warning(err.data.errors[e][0]);
+                toast.warning(response.data.errors[e][0]);
             }
         }
-        else if (err?.data)
+        else if (response?.data)
         {
-            toast.warning(err.data);
+            toast.warning(response.data);
         }
-        else if (err?.status == 401)
+        else if (response?.status === 401)
         {
             toast.warning("Please login");
-            window.history.pushState({}, "LoginPage", "/login");   
+            window.history.pushState({}, "LoginPage", "/login");
         }
-        else if (err)
+        else if (response)
         {
-            toast.warning(err?.data);
+            toast.warning(response?.data);
         }
     }
 }

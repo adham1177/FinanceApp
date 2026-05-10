@@ -24,18 +24,17 @@ const StockChart = ({ symbol }: Props) => {
     const [loading, setLoading] = useState(true);
     const [activeRange, setActiveRange] = useState("1mo");
 
-    const fetchData = async (range: string, interval: string) => {
-        setLoading(true);
-        const result = await getHistoricalPrices(symbol, range, interval);
-        if (typeof result !== 'string' && result?.data) {
-            setData(result.data);
-        }
-        setLoading(false);
-    };
-
     useEffect(() => {
         const selected = RANGES.find(r => r.range === activeRange) || RANGES[1];
-        fetchData(selected.range, selected.interval);
+        const load = async () => {
+            setLoading(true);
+            const result = await getHistoricalPrices(symbol, selected.range, selected.interval);
+            if (typeof result !== 'string' && result?.data) {
+                setData(result.data);
+            }
+            setLoading(false);
+        };
+        load();
     }, [symbol, activeRange]);
 
     const formatDate = (dateStr: string) => {
