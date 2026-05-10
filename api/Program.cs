@@ -124,6 +124,8 @@ builder.Services.AddScoped<IMarketDataProvider, YahooFinanceService>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
+app.UseMiddleware<api.Middleware.ExceptionHandlingMiddleware>();
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
